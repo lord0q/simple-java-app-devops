@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simple-java-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: java-app
+  template:
+    metadata:
+      labels:
+        app: java-app
+    spec:
+      containers:
+      - name: java-app
+        image: simple-java-app:latest
+        imagePullPolicy: Never 
+        ports:
+        - containerPort: 8080
+        env:
+        - name: YOUR_NAME
+          value: "AHMED ALJOHANI" 
